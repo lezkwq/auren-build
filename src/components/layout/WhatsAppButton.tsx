@@ -2,12 +2,8 @@
 
 import { motion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
+import { getWhatsAppUrl } from '@/lib/whatsapp';
 import { useCart } from '@/store/cart';
-
-const WHATSAPP_NUMBER = '5547991557148';
-const WHATSAPP_MESSAGE = encodeURIComponent(
-  'Olá, Leandro! Cheguei pelo AUREN e gostaria de conversar sobre um projeto.'
-);
 
 export function WhatsAppButton() {
   const isCartOpen = useCart((s) => s.isOpen);
@@ -16,7 +12,7 @@ export function WhatsAppButton() {
 
   return (
     <motion.a
-      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
+      href={getWhatsAppUrl()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contact AUREN on WhatsApp"

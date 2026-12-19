@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Reveal } from '@/components/ui/Reveal';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { getWhatsAppUrl, WHATSAPP_DISPLAY_NUMBER } from '@/lib/whatsapp';
 
 export const metadata: Metadata = {
   title: 'Contact — AUREN',
@@ -17,8 +18,8 @@ const channels = [
   },
   {
     label: 'WhatsApp',
-    value: '+55 47 99155-7148',
-    href: 'https://wa.me/5547991557148?text=Ol%C3%A1%2C%20Leandro!%20Cheguei%20pelo%20AUREN%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.',
+    value: WHATSAPP_DISPLAY_NUMBER,
+    href: getWhatsAppUrl(),
     note: 'The fastest way to reach us about a piece or a visit.',
   },
   {

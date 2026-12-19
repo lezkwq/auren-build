@@ -5,8 +5,7 @@ import { useEffect, useState } from 'react';
 import { useCart, useCartTotal } from '@/store/cart';
 import { Button } from '@/components/ui/Button';
 import { formatPrice } from '@/lib/utils';
-
-const WHATSAPP_NUMBER = '5547991557148';
+import { getWhatsAppUrl, WHATSAPP_DISPLAY_NUMBER } from '@/lib/whatsapp';
 
 function formatCartForWhatsApp(
   items: ReturnType<typeof useCart.getState>['items'],
@@ -23,7 +22,7 @@ function formatCartForWhatsApp(
   });
   lines.push('', `Subtotal: ${formatPrice(total, 'EUR')}`);
   lines.push('', 'Please send shipping and payment details. Thank you.');
-  return encodeURIComponent(lines.join('\n'));
+  return lines.join('\n');
 }
 
 export default function CheckoutPage() {
@@ -75,7 +74,7 @@ export default function CheckoutPage() {
     );
   }
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${formatCartForWhatsApp(items, total)}`;
+  const whatsappUrl = getWhatsAppUrl(formatCartForWhatsApp(items, total));
 
   return (
     <div className="container-page pt-32 pb-24 md:pt-40 md:pb-32">
@@ -132,7 +131,7 @@ export default function CheckoutPage() {
         </a>
 
         <p className="small-caps-xs text-ink-muted text-center mt-8">
-          +55 47 99155-7148 · Bela Vista, Gaspar
+          {WHATSAPP_DISPLAY_NUMBER} · Bela Vista, Gaspar
         </p>
       </div>
     </div>

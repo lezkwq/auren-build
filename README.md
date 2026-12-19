@@ -166,7 +166,7 @@ public/
 
 ## Brand contact (live)
 
-- **WhatsApp:** +55 47 99275-4013 (`https://wa.me/5547992754013`) — floating button, mobile menu, checkout deep-link
+- **WhatsApp:** +55 47 9155-7148 (`https://wa.me/554791557148`) — floating button, mobile menu, checkout deep-link
 - **Instagram:** `@leanzzk` (`https://instagram.com/leanzzk`) — footer legal row icon, mobile menu contact section
 - **Studio:** Bela Vista, Gaspar — Santa Catarina, Brazil — footer copyright, mobile menu, About page, checkout closing line
 

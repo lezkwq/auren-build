@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect } from 'react';
 import { Instagram } from 'lucide-react';
+import { getWhatsAppUrl, WHATSAPP_DISPLAY_NUMBER } from '@/lib/whatsapp';
 
 interface MobileMenuProps {
   open: boolean;
@@ -92,12 +93,12 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               <div className="space-y-4 text-body text-ink-soft">
                 <p>
                   <a
-                    href="https://wa.me/5547991557148?text=Ol%C3%A1%2C%20Leandro!%20Cheguei%20pelo%20AUREN%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+                    href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="link-underline"
                   >
-                    WhatsApp — +55 47 99155-7148
+                    WhatsApp — {WHATSAPP_DISPLAY_NUMBER}
                   </a>
                 </p>
                 <p>

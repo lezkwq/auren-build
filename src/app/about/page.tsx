@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { CampaignImage } from '@/components/ui/CampaignImage';
 import { Reveal } from '@/components/ui/Reveal';
+import { getWhatsAppUrl, WHATSAPP_DISPLAY_NUMBER } from '@/lib/whatsapp';
 
 export const metadata: Metadata = {
   title: 'About — AUREN',
@@ -178,12 +179,12 @@ export default function AboutPage() {
               <p>
                 If you would like to speak with us, write on{' '}
                 <a
-                  href="https://wa.me/5547991557148?text=Ol%C3%A1%2C%20Leandro!%20Cheguei%20pelo%20AUREN%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+                  href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="link-underline"
                 >
-                  WhatsApp at +55 47 99155-7148
+                  WhatsApp at {WHATSAPP_DISPLAY_NUMBER}
                 </a>
                 . We respond within a day or two — never immediately, always
                 thoughtfully.

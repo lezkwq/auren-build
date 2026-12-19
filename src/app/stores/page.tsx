@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { CampaignImage } from '@/components/ui/CampaignImage';
 import { Reveal } from '@/components/ui/Reveal';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { getWhatsAppUrl } from '@/lib/whatsapp';
 
 export const metadata: Metadata = {
   title: 'Stores — AUREN',
@@ -73,7 +74,9 @@ export default function StoresPage() {
                   <p>
                     To arrange a time, write on{' '}
                     <a
-                      href="https://wa.me/5547991557148?text=Ol%C3%A1%2C%20Leandro!%20Cheguei%20pelo%20AUREN%20e%20gostaria%20de%20conhecer%20o%20est%C3%BAdio."
+                      href={getWhatsAppUrl(
+                        'Olá, Leandro! Cheguei pelo AUREN e gostaria de conhecer o estúdio.'
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="link-underline"
